@@ -1,0 +1,13 @@
+{
+  "name": "Shop Manager",
+  "short_name": "Shop",
+  "description": "Sales, stock, profit and customer reminders for small shops",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#1f7a4d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

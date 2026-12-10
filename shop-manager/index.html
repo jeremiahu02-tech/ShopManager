@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shop Manager</title>
+  <meta name="theme-color" content="#1f7a4d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <h1 id="shop-title">Shop Manager</h1>
+    <span id="license-badge" class="license lic-ok">Founding Beta</span>
+  </header>
+
+  <nav>
+    <button data-view="sell" class="active">Sell</button>
+    <button data-view="stock">Stock <span id="low-badge" class="badge" hidden></span></button>
+    <button data-view="money">Money</button>
+    <button data-view="customers">Customers</button>
+    <button data-view="reminders">Reminders</button>
+    <button data-view="plan">Plan</button>
+  </nav>
+
+  <main>
+    <div id="lock-banner" class="banner" hidden>
+      <p id="lock-banner-text"></p>
+      <button id="banner-renew" class="primary">Renew</button>
+    </div>
+
+    <!-- SELL -->
+    <section id="view-sell" class="view">
+      <input id="sell-search" type="search" placeholder="Search products">
+      <div id="product-grid" class="grid"></div>
+
+      <div class="card">
+        <h2>Cart</h2>
+        <div id="cart"></div>
+        <div class="row total"><span>Total</span><strong id="cart-total">₦0</strong></div>
+
+        <label>Payment
+          <select id="sale-payment" data-write-form>
+            <option value="cash">Cash</option>
+            <option value="transfer">Bank transfer</option>
+            <option value="pos">POS</option>
+          </select>
+        </label>
+
+        <label>Customer phone (optional)
+          <input id="sale-phone" type="tel" placeholder="08012345678" data-write-form>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="sale-consent" data-write-form>
+          Customer agreed to receive reminders and offers from this shop. They can opt out any time.
+        </label>
+
+        <button id="complete-sale" class="primary" data-write>Complete sale</button>
+        <button id="clear-cart">Clear cart</button>
+      </div>
+
+      <div id="receipt" class="card" hidden>
+        <h2>Receipt</h2>
+        <pre id="receipt-body"></pre>
+        <div class="btns">
+          <button id="receipt-print">Print</button>
+          <a id="receipt-wa" class="btn" target="_blank" rel="noopener">Send on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOCK -->
+    <section id="view-stock" class="view" hidden>
+      <div id="low-alert" class="alert" hidden></div>
+
+      <form id="product-form" class="card" data-write-form>
+        <h2>Add product</h2>
+        <input name="name" placeholder="Product name" required>
+        <div class="two">
+          <input name="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Selling price (₦)"
+            required>
+          <input name="cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Cost price (₦)"
+            required>
+        </div>
+        <div class="two">
+          <input name="qty" type="number" min="0" placeholder="Quantity in stock" required>
+          <input name="reorderLevel" type="number" min="0" placeholder="Alert when below">
+        </div>
+        <button class="primary">Save product</button>
+      </form>
+
+      <div id="stock-list"></div>
+    </section>
+
+    <!-- MONEY -->
+    <section id="view-money" class="view" hidden>
+      <div class="card">
+        <h2>Profit summary</h2>
+        <div id="summary"></div>
+      </div>
+
+      <form id="expense-form" class="card" data-write-form>
+        <h2>Business expense</h2>
+        <input name="description" placeholder="e.g. Diesel, rent, transport" required>
+        <input name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount (₦)" required>
+        <button class="primary">Record expense</button>
+      </form>
+
+      <form id="withdrawal-form" class="card" data-write-form>
+        <h2>Owner withdrawal</h2>
+        <p class="muted">Money the owner takes home. It is not counted as a business expense.</p>
+        <input name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount (₦)" required>
+        <input name="note" placeholder="Note (optional)">
+        <button class="primary">Record withdrawal</button>
+      </form>
+
+      <div class="card">
+        <h2>Export</h2>
+        <p class="muted">Exports always work, even when the subscription has expired.</p>
+        <div class="btns">
+          <button id="export-json">Backup (JSON)</button>
+          <button id="export-sales">Sales (CSV)</button>
+          <button id="export-stock">Stock (CSV)</button>
+          <button id="export-expenses">Expenses (CSV)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Settings</h2>
+        <input id="shop-name-input" placeholder="Shop name">
+        <button id="save-shop-name">Save name</button>
+        <p class="muted">Shop ID: <strong id="settings-shop-id"></strong></p>
+        <p class="muted">Your data is stored on this phone. Download a backup regularly and keep the file safe.</p>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="view-customers" class="view" hidden>
+      <div id="customer-list"></div>
+    </section>
+
+    <!-- REMINDERS -->
+    <section id="view-reminders" class="view" hidden>
+      <div class="card">
+        <h2>Win-back reminders</h2>
+        <p class="muted">Only customers who agreed to hear from you appear here. Tap Send to open WhatsApp, then press
+          send yourself. Nothing is sent automatically.</p>
+        <label>Remind customers not seen for (days)
+          <input id="remind-days" type="number" min="1" value="14">
+        </label>
+        <label>Message
+          <textarea id="remind-msg" rows="3">Hello from {shop}! We miss you. Come see what's new this week.</textarea>
+        </label>
+      </div>
+      <div id="reminder-list"></div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="view-plan" class="view" hidden>
+      <div class="card">
+        <h2>Your plan</h2>
+        <p class="muted">Your Shop ID</p>
+        <div class="shop-id" id="plan-shop-id">SM-00000</div>
+        <div class="row"><span class="muted">Status</span><strong id="plan-status"></strong></div>
+        <div class="row"><span class="muted">Access until</span><strong id="plan-expiry"></strong></div>
+        <a id="renew-wa" class="btn primary" target="_blank" rel="noopener" hidden>Renew on WhatsApp</a>
+        <p class="muted">To renew, send your Shop ID with your payment. You will receive a renewal code to paste below.
+        </p>
+      </div>
+
+      <form id="activate-form" class="card">
+        <h2>Have a renewal code?</h2>
+        <textarea id="renew-code" rows="3" placeholder="Paste your renewal code" required></textarea>
+        <button class="primary">Activate code</button>
+        <p id="renew-msg" class="muted"></p>
+      </form>
+
+      <p class="muted">Your records, reports and exports stay available even when the subscription has expired.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="license.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

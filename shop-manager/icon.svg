@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1f7a4d"/>
+  <path d="M120 200h272l-24 200H144z" fill="#ffffff"/>
+  <path d="M190 200c0-70 132-70 132 0" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
+  <text x="256" y="350" font-family="Arial, sans-serif" font-size="110" font-weight="bold" text-anchor="middle" fill="#1f7a4d">₦</text>
+</svg>
